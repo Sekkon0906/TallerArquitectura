@@ -1,10 +1,10 @@
-import {Router} from 'express';
+import { Router } from "express";
 
-export default function RiotPointRoutes(controller) {
-    const router = Router();
+export default function riotPointRoutes(controller) {
+  const router = Router();
 
-    router.post('/riot_points', (req, res) => controller.create(req, res));
-    router.get('/riot_points', (req, res) => controller.getAll(req, res));
+  router.post("/riotPoints", (req, res) => controller.create(req, res));
+  router.get("/riotPoints", (req, res) => controller.getAll(req, res));
 
-    return router;
+  return router;
 }

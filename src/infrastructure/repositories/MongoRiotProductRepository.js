@@ -4,7 +4,7 @@ import RiotPointsModel      from "../database/models/riotPointsModel.js";
 export default class MongoRiotPointRepository extends RiotPointsRepository {
   async save(riotPoint) {
     await RiotPointsModel.findOneAndUpdate(
-      { id: riotPoint.id },
+      { code: riotPoint.code },
       riotPoint,
       { upsert: true, new: true }
     );
@@ -19,8 +19,8 @@ export default class MongoRiotPointRepository extends RiotPointsRepository {
     return await RiotPointsModel.findOne({ code }) ?? null;
   }
 
-  async delete(id) {
-    const result = await RiotPointsModel.findOneAndDelete({ id });
-    if (!result) throw new Error(`RiotPoint with id "${id}" not found`);
+  async delete(code) {
+    const result = await RiotPointsModel.findOneAndDelete({ code });
+    if (!result) throw new Error(`RiotPoint with code "${code}" not found`);
   }
 }
